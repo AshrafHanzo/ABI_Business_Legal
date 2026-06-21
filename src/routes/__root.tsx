@@ -86,6 +86,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:site_name", content: "My Legal Team" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#1a2342" },
+      { name: "twitter:title", content: "My Legal Team | Outsourced Legal Department for Businesses in India" },
+      { name: "twitter:description", content: "Subscription legal support for businesses in Chennai and across India. Contracts, compliance, legal advice and business protection." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/4de5e132-106a-4347-9e18-9d792dc887fc/id-preview-cc2bb156--7c6bc208-033d-4392-ac8a-4815ab278c3f.lovable.app-1782025785320.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/4de5e132-106a-4347-9e18-9d792dc887fc/id-preview-cc2bb156--7c6bc208-033d-4392-ac8a-4815ab278c3f.lovable.app-1782025785320.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
