@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { z } from "zod";
 import { CheckCircle2, MessageCircle, Phone, Send, Loader2 } from "lucide-react";
+import { sendContactEmail } from "../../lib/send-email";
 
 const schema = z.object({
   name: z.string().trim().min(2, "Please enter your name").max(80),
@@ -43,9 +44,15 @@ export function ContactForm() {
     }
     setErrors({});
     setLoading(true);
-    await new Promise((r) => setTimeout(r, 700));
-    setLoading(false);
-    setSubmitted(true);
+    try {
+      await sendContactEmail({ data: parsed.data });
+      setSubmitted(true);
+    } catch (err) {
+      console.error(err);
+      setErrors({ form: "Failed to send consultation request. Please try again or WhatsApp us directly." });
+    } finally {
+      setLoading(false);
+    }
   };
 
   if (submitted) {
@@ -56,15 +63,15 @@ export function ContactForm() {
         </div>
         <h3 className="mt-6 text-2xl">Thank you — request received.</h3>
         <p className="mt-3 text-sm text-muted-foreground max-w-md mx-auto">
-          A member of My Legal Team will reach out shortly to schedule your free consultation.
+          A member of ABI Business Legal will reach out shortly to schedule your consultation.
           For anything urgent, message us on WhatsApp.
         </p>
         <div className="mt-6 flex flex-wrap gap-3 justify-center">
-          <a href="https://wa.me/910000000000" target="_blank" rel="noopener noreferrer"
+          <a href="https://wa.me/918939518163" target="_blank" rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full bg-[#25D366] text-white px-5 py-2.5 text-sm font-semibold">
             <MessageCircle className="h-4 w-4" /> WhatsApp Us
           </a>
-          <a href="tel:+910000000000"
+          <a href="tel:+918939518163"
             className="inline-flex items-center gap-2 rounded-full border border-border bg-white text-[var(--navy-deep)] px-5 py-2.5 text-sm font-semibold">
             <Phone className="h-4 w-4" /> Call Now
           </a>
@@ -102,16 +109,21 @@ export function ContactForm() {
           className="rounded-lg border border-border bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[var(--gold)] focus:ring-2 focus:ring-[var(--gold)]/30 transition resize-none"
           placeholder="Tell us briefly what you need legal support with." />
       )}
+      {errors.form && (
+        <p className="text-sm font-semibold text-destructive text-center bg-destructive/10 border border-destructive/20 rounded-xl p-3">
+          {errors.form}
+        </p>
+      )}
       <button
         type="submit"
         disabled={loading}
-        className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-[var(--navy-deep)] text-white px-6 py-3.5 text-sm font-semibold hover:bg-[var(--navy)] transition-colors disabled:opacity-70"
+        className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-[var(--navy-deep)] text-white px-6 py-3.5 text-sm font-semibold hover:bg-[var(--navy)] transition-colors disabled:opacity-70 cursor-pointer"
       >
         {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
         Request a Consultation
       </button>
       <p className="text-[11px] text-muted-foreground text-center">
-        By submitting, you agree to be contacted by My Legal Team regarding your enquiry.
+        By submitting, you agree to be contacted by ABI Business Legal regarding your enquiry.
       </p>
     </form>
   );

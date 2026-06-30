@@ -10,7 +10,6 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
   return (
@@ -37,9 +36,6 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -77,22 +73,25 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "My Legal Team | Outsourced Legal Department for Businesses in India" },
-      { name: "description", content: "Subscription legal support for businesses in Chennai and across India. Contracts, compliance, legal advice and business protection." },
-      { name: "author", content: "My Legal Team — Powered by ABI Law Firm" },
-      { property: "og:title", content: "My Legal Team | Outsourced Legal Department for Businesses in India" },
-      { property: "og:description", content: "Subscription legal support for businesses in Chennai and across India. Contracts, compliance, legal advice and business protection." },
+      { title: "ABI Business Legal | Commercial Legal Services for Businesses in India" },
+      { name: "description", content: "Full-spectrum commercial legal services for businesses in Chennai and across India. Contracts, compliance, disputes, IP, employment law and business advisory." },
+      { name: "author", content: "ABI Business Legal — Commercial Legal Services" },
+      { property: "og:title", content: "ABI Business Legal | Commercial Legal Services for Businesses in India" },
+      { property: "og:description", content: "Full-spectrum commercial legal services for businesses in Chennai and across India." },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "My Legal Team" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:site_name", content: "ABI Business Legal" },
       { name: "theme-color", content: "#1a2342" },
-      { name: "twitter:title", content: "My Legal Team | Outsourced Legal Department for Businesses in India" },
-      { name: "twitter:description", content: "Subscription legal support for businesses in Chennai and across India. Contracts, compliance, legal advice and business protection." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/4de5e132-106a-4347-9e18-9d792dc887fc/id-preview-cc2bb156--7c6bc208-033d-4392-ac8a-4815ab278c3f.lovable.app-1782025785320.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/4de5e132-106a-4347-9e18-9d792dc887fc/id-preview-cc2bb156--7c6bc208-033d-4392-ac8a-4815ab278c3f.lovable.app-1782025785320.png" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "ABI Business Legal | Commercial Legal Services for Businesses in India" },
+      { name: "twitter:description", content: "Full-spectrum commercial legal services for businesses in Chennai and across India." },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
+      {
+        rel: "icon",
+        type: "image/svg+xml",
+        href: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23c19e5d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="m16 16 3-8 3 8c-.1.3-.4.5-.7.5h-4.6c-.3 0-.6-.2-.7-.5z"/%3E%3Cpath d="m2 16 3-8 3 8c-.1.3-.4.5-.7.5H2.7c-.3 0-.6-.2-.7-.5z"/%3E%3Cpath d="M7 21h10"/%3E%3Cpath d="M12 3v18"/%3E%3Cpath d="M3 7h18"/%3E%3C/svg%3E',
+      },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
