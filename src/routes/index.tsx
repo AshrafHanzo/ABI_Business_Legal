@@ -61,12 +61,12 @@ function HomePage() {
           <div className="max-w-2xl">
             <span className="eyebrow">Commercial Legal Services · India</span>
             <h1 className="mt-5 font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.05] text-[var(--navy-deep)]">
-              Your Business Deserves a{" "}
+              Empowering Business Through{" "}
               <span className="relative inline-block">
-                <span className="relative z-10">Legal Team</span>
+                <span className="relative z-10">Protection, Compliance</span>
                 <span aria-hidden className="absolute inset-x-0 bottom-1 h-3 bg-[var(--gold)]/45 -z-0 rounded-sm" />
               </span>{" "}
-              That Understands Business.
+              and Strategy.
             </h1>
             <p className="mt-6 text-lg text-muted-foreground max-w-xl leading-relaxed">
               Full-spectrum commercial legal services — contracts, compliance, disputes, employment, IP and business advisory — for growing businesses across India.
